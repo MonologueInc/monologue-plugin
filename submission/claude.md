@@ -2,7 +2,7 @@
 
 - Marketplace source: `https://github.com/MonologueInc/monologue-plugin`
 - Plugin name: `monologue`
-- Description: Search, review, and share your private Monologue voice notes.
+- Description: Search and manage your private Monologue notes, dictionary, and modes.
 - Category: Productivity
 - Website: `https://www.monologue.to`
 - Support: `https://www.monologue.to/docs/support/contact-support`

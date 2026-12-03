@@ -18,13 +18,17 @@ The listing, review test cases, and release notes live in [`.codex-plugin/plugin
 
 | Tool | readOnlyHint | destructiveHint | openWorldHint |
 | --- | --- | --- | --- |
-| `list_recent_notes` | true | false | false |
-| `search_notes` | true | false | false |
-| `get_note` | true | false | false |
-| `get_shared_note` | true | false | false |
-| `set_note_share` | false | true | true |
+| `get_account` | true | false | false |
+| `notes_read` | true | false | false |
+| `dictionary_read` | true | false | false |
+| `modes_read` | true | false | false |
+| `dictations_read` | true | false | false |
+| `notes_write` | false | true | true |
+| `tags_write` | false | true | false |
+| `dictionary_write` | false | true | false |
+| `modes_write` | false | true | false |
 
-`set_note_share` publishes a note at a public URL or revokes a live link, so it is open-world and destructive. It is idempotent and needs `notes:write`. Verify the live annotations in the portal's tool scan before submitting.
+Write tools are destructive because they can move items to the trash (restorable for 30 days). `notes_write` is open-world because its `share` action publishes a note at a public URL. Connections approved before per-feature permissions still list the original `list_recent_notes`, `search_notes`, `get_note`, `get_shared_note` (read-only) and `set_note_share` (destructive, open-world). Verify the live annotations in the portal's tool scan before submitting.
 
 ## Test cases
 
@@ -35,4 +39,4 @@ The five positive and three negative cases in `.codex-plugin/plugin.json` use th
 - Submit from an OpenAI account with Apps Management Write permission and verified developer or business identity.
 - Complete the MCP domain challenge at `/.well-known/openai-apps-challenge`. Set the portal's token as `OAUTH__OPENAI_APPS_CHALLENGE_TOKEN` on the API and deploy.
 - Enter the reviewer account and the video walkthrough URL in **Review details**. Never commit them here.
-- Approve `notes:write` when connecting so the share test case works.
+- When connecting the reviewer account, choose Read and edit for every feature and turn on Share notes publicly, so the write and share test cases work.

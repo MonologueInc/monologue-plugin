@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Per-feature permissions chosen when connecting: No access, Read, or Read and edit for notes, the dictionary, and modes and instructions, plus switches for public sharing and dictation history.
+- New MCP tools: `get_account`, `notes_read`, `notes_write`, `tags_write`, `dictionary_read`, `dictionary_write`, `modes_read`, `modes_write`, and `dictations_read`. Older connections keep the original five tools until they reconnect.
+- Skills, README, and listings describe editing, the 30-day trash, and the read-only URL `https://api.monologue.to/mcp/readonly`.
+
 ## 1.0.0 — 2026-11-18
 
 - Add portable Agent Plugins manifests (`plugin.json`, `mcp.json`).
