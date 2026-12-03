@@ -1,8 +1,8 @@
 # Monologue for Claude
 
-Search, review, and share your [Monologue](https://www.monologue.to) voice notes from Claude Code.
+Search and manage your [Monologue](https://www.monologue.to) voice notes, dictionary, and modes from Claude Code.
 
-This folder is the Claude plugin. It connects over OAuth to Monologue's hosted MCP server at `https://api.monologue.to/mcp`, and every result is scoped to the signed-in Monologue account. The only write action is turning a note's public share link on or off, and it needs the separate `notes:write` permission you approve on the consent screen.
+This folder is the Claude plugin. It connects over OAuth to Monologue's hosted MCP server at `https://api.monologue.to/mcp`, and every result is scoped to the signed-in Monologue account. When you connect, you choose what Claude can read and change for notes, the dictionary, and modes and instructions, and whether it may share notes publicly or read your dictation history.
 
 ## Install
 
@@ -15,11 +15,11 @@ The first MCP request opens Monologue's sign-in page in your browser.
 
 ## What it includes
 
-- MCP tools: `list_recent_notes`, `search_notes`, `get_note`, `get_shared_note`, and `set_note_share`.
+- MCP tools: `get_account`, `notes_read`, `notes_write`, `tags_write`, `dictionary_read`, `dictionary_write`, `modes_read`, `modes_write`, and `dictations_read`. Claude sees only the tools you allowed.
 - Skills: `monologue-context`, `meeting-prep`, `meeting-follow-up`, and `weekly-review`.
 - Commands: `/monologue:meeting-prep`, `/monologue:meeting-follow-up`, and `/monologue:weekly-review`.
 
-The plugin cannot create, edit, or delete notes. You can revoke access at any time under **Settings → Connected apps** in the Monologue web app.
+Agents can't delete anything for good: deleted items go to the trash for 30 days. You can revoke access at any time under **Settings → Connect your AI** in the Monologue web app.
 
 ## Links
 

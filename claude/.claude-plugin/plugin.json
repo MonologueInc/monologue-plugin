@@ -1,7 +1,7 @@
 {
   "name": "monologue",
   "version": "1.0.0",
-  "description": "Search, review, and share your Monologue voice notes from Claude Code.",
+  "description": "Search and manage your Monologue notes, dictionary, and modes from Claude Code.",
   "author": {
     "name": "Monologue Inc.",
     "email": "support@monologue.to"

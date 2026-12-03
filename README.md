@@ -1,16 +1,16 @@
 # Monologue plugin
 
-The official agent plugin for [Monologue](https://www.monologue.to). Search, review, and share your private voice notes from Codex, Claude Code, Cursor, Grok, Gemini CLI, and any client that supports the Agent Plugins specification.
+The official agent plugin for [Monologue](https://www.monologue.to). Search and manage your private voice notes, dictionary, modes, and dictation history from Codex, Claude Code, Cursor, Grok, Gemini CLI, and any client that supports the Agent Plugins specification.
 
-Monologue connects over OAuth to `https://api.monologue.to/mcp`. Every result is scoped to the authenticated Monologue account. The only write action is turning a note's public share link on or off, and it needs a separate permission you approve.
+Monologue connects over OAuth to `https://api.monologue.to/mcp`. Every result is scoped to the authenticated Monologue account. When you connect, you choose No access, Read, or Read and edit for notes, the dictionary, and modes and instructions, and whether the agent may share notes publicly or read your dictation history. Changes an agent makes show up on all your devices right away.
 
 ## What it can do
 
-- List recent notes with pagination.
-- Search notes by text and date range.
-- Retrieve a note, optionally including its transcript.
-- Read a note someone shared with you or a public note opened by its share link.
-- Turn a note's public share link on or off, if you approve the `notes:write` permission.
+- Search notes by text, date, or transcript passage, and read notes, transcripts, and notes shared with you.
+- Edit note titles and summaries, tags, speaker names, and notes to self, and move notes to the trash or restore them.
+- Read and edit your dictionary, modes, and global instructions.
+- Read your dictation history, with formatted and raw text, when dictation history sync is on.
+- Turn a note's public share link on or off, if you allow sharing.
 - Prepare for meetings, create follow-ups, and synthesize weekly reviews.
 
 ## Install
@@ -59,19 +59,25 @@ The portable entry points are [`plugin.json`](plugin.json) and [`mcp.json`](mcp.
 
 ## Available MCP tools
 
-| Tool | Purpose |
-| --- | --- |
-| `list_recent_notes` | List the authenticated user's recent notes. |
-| `search_notes` | Search the user's notes by text and optional date filters. |
-| `get_note` | Retrieve one owner-scoped note and optionally its transcript. |
-| `get_shared_note` | Read a note shared with the user, or a public note by its share link. |
-| `set_note_share` | Turn a note's public share link on or off. Owner only; needs `notes:write`. |
+| Tool | Purpose | Permission |
+| --- | --- | --- |
+| `get_account` | The signed-in account, this connection's permissions, and whether dictation history sync is on. | Any |
+| `notes_read` | List, search (titles, summaries, or transcript passages), and read notes; read transcripts, shared notes, tags, and the notes trash. | Notes: Read |
+| `notes_write` | Edit titles and summaries, set tags, rename speakers, add or edit notes to self, move notes to the trash and restore them. `share` and `unshare` turn a public link on or off. | Notes: Read and edit; sharing needs Share notes publicly |
+| `tags_write` | Create, rename, reorder, trash, and restore tags. | Notes: Read and edit |
+| `dictionary_read` | List and search dictionary words and replacements, and the dictionary trash. | Dictionary: Read |
+| `dictionary_write` | Add, edit, trash, and restore dictionary entries. | Dictionary: Read and edit |
+| `modes_read` | List and read modes, the global instructions, and the modes trash. | Modes and instructions: Read |
+| `modes_write` | Create, edit, trash, and restore modes, and set the global instructions. | Modes and instructions: Read and edit |
+| `dictations_read` | List, search, and read dictation history (formatted and raw text) and usage stats. Works only when dictation history sync is on. | Dictation history |
 
-The plugin cannot create, edit, or delete notes. Sharing is the only change it can make, and only when the user asks for it.
+Connections approved before per-feature permissions keep the original tools (`list_recent_notes`, `search_notes`, `get_note`, `get_shared_note`, `set_note_share`) until the user connects again.
+
+Agents can't delete anything for good. Deleted items go to the trash for 30 days, and deleting 5 or more dictionary entries or modes at once waits for the user to confirm in the Monologue app. Edits to text need the version from the agent's last read, so they never overwrite a change made since.
 
 ## Authentication and privacy
 
-The first MCP request opens Monologue's browser-based OAuth flow. Reading needs the `notes:read` scope. Sharing needs `notes:write`, which you approve on the consent screen; without it, the share tool returns an error and nothing changes. `offline_access` keeps you signed in. Credentials are managed by the host client and are not stored in this repository. Revoke access at any time under **Settings → Connected apps** in the Monologue web app.
+The first MCP request opens Monologue's browser-based OAuth flow, where you choose the permissions above. Each one is an OAuth scope: `notes:read` or `notes:edit`, `notes:write` (public sharing), `dictionary:read` or `dictionary:write`, `modes:read` or `modes:write`, and `dictations:read`. `offline_access` keeps you signed in. A tool call without the permission it needs returns `insufficient_scope` and changes nothing. To allow more, connect again. The read-only URL `https://api.monologue.to/mcp/readonly` never offers write tools, whatever you allowed. Credentials are managed by the host client and are not stored in this repository. Revoke access at any time under **Settings → Connect your AI** in the Monologue web app.
 
 - [Privacy policy](https://www.monologue.to/privacy)
 - [Terms of service](https://www.monologue.to/terms)

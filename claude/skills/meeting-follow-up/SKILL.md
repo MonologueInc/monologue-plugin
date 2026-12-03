@@ -11,4 +11,4 @@ description: Turn recent Monologue meeting notes into a clear follow-up containi
 4. Assign an owner or due date only when the note states one. Otherwise label it `Unassigned` or `No date stated`.
 5. Draft the requested follow-up and cite the source as: note title — recording date — `note_id`.
 
-The integration cannot send messages or modify notes. Present drafts for the user to review.
+The integration cannot send messages. Present drafts for the user to review, and change notes in Monologue only when the user asks.

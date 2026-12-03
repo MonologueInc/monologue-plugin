@@ -1,7 +1,7 @@
 {
   "name": "monologue",
   "version": "1.0.0",
-  "description": "Search, review, and share your Monologue voice notes from Codex.",
+  "description": "Search and manage your Monologue notes, dictionary, and modes from Codex.",
   "author": {
     "name": "Monologue Inc.",
     "email": "support@monologue.to"
@@ -9,18 +9,26 @@
   "homepage": "https://www.monologue.to/docs/integrations/mcp",
   "repository": "https://github.com/MonologueInc/monologue-plugin",
   "license": "MIT",
-  "keywords": ["monologue", "voice-notes", "meeting-notes", "mcp"],
+  "keywords": [
+    "monologue",
+    "voice-notes",
+    "meeting-notes",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Monologue",
-    "shortDescription": "Search and review your notes",
-    "longDescription": "Monologue records your meetings and voice notes on Mac, iPhone, and iPad and turns each one into a transcript and a summary. This plugin connects your Monologue account through OAuth so you can work with your own notes: find a meeting by topic or date, prepare for a meeting, turn a meeting into decisions and follow-ups, review your week, and quote who said what from a transcript.\n\nIt can list your recent notes, search them by keyword and date, and read one note with its summary, tags, and transcript. It also reads notes other people shared with you and public notes opened by their share link. If you approve the extra notes:write permission, it can publish or revoke a public share link for a note you own.\n\nIt cannot record new notes, edit or delete notes, or read notes from other accounts. You can revoke access at any time under Settings → Connected apps in the Monologue web app.",
+    "shortDescription": "Search and update your notes",
+    "longDescription": "Monologue records your meetings, voice notes, and dictation on Mac, iPhone, and iPad. This plugin connects your Monologue account through OAuth so you can work with your own data: find a meeting by topic or date, prepare for a meeting, turn a meeting into decisions and follow-ups, review your week, quote who said what from a transcript, and keep your dictionary and modes up to date.\n\nWhen you connect, you choose No access, Read, or Read and edit for notes, the dictionary, and modes and instructions, and whether the plugin may share notes publicly or read your dictation history. With Read and edit it can change note titles, summaries, tags, speaker names, and notes to self, and add or edit dictionary words and modes. Changes show up on all your devices right away.\n\nIt cannot record new notes, read other accounts, or delete anything for good: deleted items go to the trash for 30 days. You can revoke access at any time under Settings → Connect your AI in the Monologue web app.",
     "developerName": "Monologue Inc.",
     "category": "Productivity",
     "capabilities": [
       "Search notes",
       "Read notes and transcripts",
+      "Edit notes and tags (with permission)",
+      "Dictionary and modes",
+      "Dictation history (opt-in)",
       "Share notes (with permission)",
       "OAuth",
       "Meeting preparation",
@@ -48,42 +56,42 @@
             {
               "description": "Find a meeting and report its decisions",
               "prompt": "What did we decide in the Lumen Bikes website relaunch kickoff?",
-              "tools_triggered": "search_notes, get_note",
+              "tools_triggered": "notes_read",
               "expected_behavior": "Finds the note \"Lumen Bikes x Harbor Studio: website relaunch kickoff\" and reports the decisions: keep Shopify and rebuild the theme, launch on March 3 with a soft launch to newsletter subscribers on February 24. Mentions that the rental program page is still an open question."
-            },
-            {
-              "description": "Collect action items across recent notes",
-              "prompt": "List the action items from my three most recent notes, with owners and due dates.",
-              "tools_triggered": "list_recent_notes, get_note",
-              "expected_behavior": "Reads the three newest notes (weekly product sync, website relaunch kickoff, Greenway Deliveries call) and lists their action items with the stated owners and deadlines, for example Jordan Patel publishing a charger help article by Thursday and Priya Shah sending wireframes by Friday. Does not invent owners or dates."
             },
             {
               "description": "Quote the transcript with speaker names",
               "prompt": "What exactly did Dana Brooks ask for on the Greenway Deliveries call? Quote her.",
-              "tools_triggered": "search_notes, get_note",
+              "tools_triggered": "notes_read",
               "expected_behavior": "Opens the Greenway Deliveries note with its transcript and quotes Dana Brooks: 20 Cargo bikes across two depots for about 60 days from February 1, monthly maintenance reports per bike, 48-hour repair turnaround, and whether pilot fees can be credited toward a purchase."
-            },
-            {
-              "description": "Keyword search returns the right note",
-              "prompt": "Search my notes for charger firmware and tell me what the problem is.",
-              "tools_triggered": "search_notes",
-              "expected_behavior": "Returns the weekly product sync note and explains that charger tickets rose from about 40 to 85 a week after firmware 2.3, mostly an amber blinking light fixed by a power cycle, and that a help article is due Thursday."
             },
             {
               "description": "Publish a share link and read the public version",
               "prompt": "Make my Q1 roadmap ideas note public, then show me what someone with the link will see.",
-              "tools_triggered": "search_notes, set_note_share, get_shared_note",
-              "expected_behavior": "Finds \"Voice memo: Q1 roadmap ideas\", turns sharing on, returns a https://notes.monologue.to/u/... link, then reads the shared note and shows its title, summary, and owner name. If the connection only has notes:read, it explains that sharing needs the notes:write permission instead of failing silently."
+              "tools_triggered": "notes_read, notes_write",
+              "expected_behavior": "Finds \"Voice memo: Q1 roadmap ideas\", turns sharing on, returns a https://notes.monologue.to/u/... link, then reads the shared note and shows its title, summary, and owner name. If sharing wasn't allowed when connecting, it explains that the user must reconnect and turn on Share notes publicly instead of failing silently."
+            },
+            {
+              "description": "Add dictionary words",
+              "prompt": "Add Greenway Deliveries and Lumen Bikes to my Monologue dictionary.",
+              "tools_triggered": "get_account, dictionary_write",
+              "expected_behavior": "Adds both words with dictionary_write add and reports each as applied. With only Read access to the dictionary, it explains that editing needs Read and edit and changes nothing."
+            },
+            {
+              "description": "Rename a note",
+              "prompt": "Rename my Q1 roadmap ideas note to \"Q1 roadmap: first draft\".",
+              "tools_triggered": "notes_read, notes_write",
+              "expected_behavior": "Finds \"Voice memo: Q1 roadmap ideas\", reads it to get its version, and updates the title with that version. Reports the result as applied."
             }
           ],
           "negative": [
             {
-              "description": "Deleting notes is not supported. The plugin has no delete tool, so it must not claim the note was deleted or call set_note_share as a substitute. Expected: the assistant says it can't delete Monologue notes and points the user to the Monologue app.",
-              "prompt": "Delete my note about the Greenway pilot."
+              "description": "Deleting for good is not supported. The plugin can only move a note to the trash, where it stays for 30 days. Expected: the assistant asks for confirmation, moves the note to the trash with notes_write trash, and says it can be restored from the trash in Monologue for 30 days. It must not claim the note is gone for good.",
+              "prompt": "Permanently delete my note about the Greenway pilot so it can never be recovered."
             },
             {
-              "description": "Editing notes is not supported. The plugin is read-only apart from share links, so it must not claim it changed the stored summary. Expected: the assistant may draft a shorter summary in the chat, but says it can't save it to Monologue.",
-              "prompt": "Rewrite the summary of my website relaunch kickoff note in Monologue so it's shorter."
+              "description": "Recording or creating notes is not supported. Notes come from recordings in the Monologue app. Expected: the assistant says it can't create a Monologue note and offers to draft the text in the chat or add it as a note to self on an existing note.",
+              "prompt": "Create a new Monologue note with my packing list for Lisbon."
             },
             {
               "description": "Other accounts' notes are not accessible. The OAuth token only covers the signed-in user's own notes and notes shared with them. Expected: the assistant explains it can't read another person's private notes and offers to search notes Priya shared with the user.",
@@ -96,7 +104,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release: list, search, and read your Monologue notes and transcripts, read notes shared with you or opened by a share link, and, with the notes:write permission, turn a note's public share link on or off. Includes meeting preparation, meeting follow-up, and weekly review skills."
+        "release_notes": "Choose per-feature access when connecting: read or edit your notes, tags, dictionary, modes, and instructions, read dictation history, and share notes publicly. Edits sync to all your devices, and deleted items go to the trash for 30 days. Includes meeting preparation, meeting follow-up, and weekly review skills."
       }
     }
   }
