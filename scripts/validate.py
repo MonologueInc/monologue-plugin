@@ -163,6 +163,11 @@ def validate_skills_and_commands() -> None:
         require(metadata.get("name") == skill.parent.name, f"{skill}: skill name must match its directory")
         require(bool(metadata.get("description")), f"{skill}: description is missing")
 
+    for path in ("skills/monologue-context/SKILL.md", "GEMINI.md"):
+        guidance = (ROOT / path).read_text(encoding="utf-8")
+        for term in ("get_live_note", "notes:read", "live: false", "since", "removed", "reset", "new_note"):
+            require(f"`{term}`" in guidance, f"{path}: missing live note guidance for {term}")
+
     markdown_commands = {path.stem for path in (ROOT / "commands").glob("*.md")}
     toml_commands = {path.stem for path in (ROOT / "commands").glob("*.toml")}
     require(markdown_commands == toml_commands, "Markdown and TOML command sets differ")
