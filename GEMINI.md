@@ -2,7 +2,7 @@
 
 Use the Monologue MCP server to work with the user's voice notes, dictionary, modes, and dictation history. Access is scoped to the authenticated user's account and to the permissions they chose when connecting.
 
-- Call `get_account` first when it is listed; it reports which permissions this connection has. Older connections use `list_recent_notes`, `search_notes`, `get_note`, `get_shared_note`, and `set_note_share` for saved notes.
+- Call `get_account` first when it is listed; it reports which permissions this connection has. If `notes_read` is absent on an older connection, use the listed legacy tools instead: `list_recent_notes` to list, `search_notes` to search, `get_note` to read a saved note or transcript, and `get_shared_note` for a public link. Use `set_note_share` only for requested sharing changes.
 
 For a question about the user's current recording, use `get_live_note` instead of searching saved notes. It requires `notes:read` and can also appear on older connections.
 

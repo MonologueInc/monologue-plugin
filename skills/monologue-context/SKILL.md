@@ -5,7 +5,7 @@ description: Answer questions about the user's current Monologue recording or sa
 
 # Monologue context
 
-Which tools you have depends on what the user allowed when connecting. Call `get_account` first when it is listed; it reports each permission. Older connections use `list_recent_notes`, `search_notes`, `get_note`, `get_shared_note`, and `set_note_share` for saved notes.
+Which tools you have depends on what the user allowed when connecting. Call `get_account` first when it is listed; it reports each permission. If `notes_read` is absent on an older connection, use the listed legacy tools instead: `list_recent_notes` to list, `search_notes` to search, `get_note` to read a saved note or transcript, and `get_shared_note` for a public link. Use `set_note_share` only for requested sharing changes.
 
 For a question about the user's current recording, use `get_live_note` instead of searching saved notes. It requires `notes:read` and can also appear on older connections.
 
