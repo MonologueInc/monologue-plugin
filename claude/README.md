@@ -16,6 +16,7 @@ The first MCP request opens Monologue's sign-in page in your browser.
 ## What it includes
 
 - MCP tools: `get_account`, `notes_read`, `notes_write`, `tags_write`, `dictionary_read`, `dictionary_write`, `modes_read`, `modes_write`, and `dictations_read`. Claude sees only the tools you allowed.
+- When `get_live_note` is listed, ask about your own recording in progress with Notes: Read. No sharing permission is needed.
 - Skills: `monologue-context`, `meeting-prep`, `meeting-follow-up`, and `weekly-review`.
 - Commands: `/monologue:meeting-prep`, `/monologue:meeting-follow-up`, and `/monologue:weekly-review`.
 

@@ -63,6 +63,7 @@ The portable entry points are [`plugin.json`](plugin.json) and [`mcp.json`](mcp.
 | --- | --- | --- |
 | `get_account` | The signed-in account, this connection's permissions, and whether dictation history sync is on. | Any |
 | `notes_read` | List, search (titles, summaries, or transcript passages), and read notes; read transcripts, shared notes, tags, and the notes trash. | Notes: Read |
+| `get_live_note` | When listed, read your own recording in progress. Defaults to the last five minutes of transcript. | Notes: Read |
 | `notes_write` | Edit titles and summaries, set tags, rename speakers, add or edit notes to self, move notes to the trash and restore them. `share` and `unshare` turn a public link on or off. | Notes: Read and edit; sharing needs Share notes publicly |
 | `tags_write` | Create, rename, reorder, trash, and restore tags. | Notes: Read and edit |
 | `dictionary_read` | List and search dictionary words and replacements, and the dictionary trash. | Dictionary: Read |
@@ -72,6 +73,8 @@ The portable entry points are [`plugin.json`](plugin.json) and [`mcp.json`](mcp.
 | `dictations_read` | List, search, and read dictation history (formatted and raw text) and usage stats. Works only when dictation history sync is on. | Dictation history |
 
 Connections approved before per-feature permissions keep the original tools (`list_recent_notes`, `search_notes`, `get_note`, `get_shared_note`, `set_note_share`) until the user connects again.
+
+For example, ask “What did we decide in the last two minutes of my current recording?” The agent can call `get_live_note` with `{"last_minutes": 2}`, including on older connections that list it. The transcript may change as speakers and words are corrected.
 
 Agents can't delete anything for good. Deleted items go to the trash for 30 days, and deleting 5 or more dictionary entries or modes at once waits for the user to confirm in the Monologue app. Edits to text need the version from the agent's last read, so they never overwrite a change made since.
 
